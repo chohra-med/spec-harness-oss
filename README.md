@@ -169,7 +169,7 @@ Other tools work on the same problem. These lines use each project's own words. 
 - [OpenSpec](https://github.com/Fission-AI/OpenSpec): "The most loved spec framework." A light "agree before you build" flow with a large following. Spec Harness adds a model router and independent gates.
 - [BMAD](https://github.com/bmad-code-org/BMAD-METHOD): "Agile AI Driven Development". A full set of agile roles for a whole team. Spec Harness is smaller and runs per ticket, with a light route for small fixes.
 - [Superpowers](https://github.com/obra/superpowers): "An agentic skills framework & software development methodology that works." A broad skills library with a big community. Spec Harness writes rules from your own codebase.
-- [Compound Engineering](https://github.com/EveryInc/compound-engineering): "AI skills that make each unit of engineering work easier than the last." Built around lessons that carry forward. Spec Harness also turns reviewed corrections into rules, and adds gates.
+- [Compound Engineering](https://github.com/EveryInc/compound-engineering-plugin): "AI skills that make each unit of engineering work easier than the last." Built around lessons that carry forward. Spec Harness also turns reviewed corrections into rules, and adds gates.
 
 <br>
 
