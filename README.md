@@ -10,6 +10,10 @@ My open-source software factory, for when your coding agent says "done" and it i
 
 Works with Claude Code (`/sdd`) and Codex (`$sdd`, when the project skill is discovered). See [Platform support](#platform-support).
 
+<a href="https://casainnov.com/casa-factory"><img src="docs/images/software-factory-film.gif" alt="Software factory film: a request moves through spec, plan, build, review, test and verifier to human review" width="640"></a>
+
+<sub>The software factory flow, from a request to human review (sample app, sped up). <a href="https://casainnov.com/assets/factory-film-general.html">Watch the full 60-second film</a>.</sub>
+
 Created by [**Malik Chohra**](https://malikchohra.com/start?utm_source=github&utm_medium=readme&utm_campaign=hub) · [Code Meet AI newsletter](https://codemeetai.substack.com?utm_source=github&utm_medium=readme&utm_campaign=newsletter)
 
 AI Native Builder. Build and run a one-person company with AI. Toptal AI Principal Engineer.
