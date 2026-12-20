@@ -6,6 +6,10 @@
 
 Spec Harness wraps spec-driven development with project memory, source-backed rules, independent checks, and a learning loop that turns reviewed corrections into rules.
 
+My open-source software factory, for when your coding agent says "done" and it isn't: a separate verifier checks the goal and answers PASS or FAIL.
+
+Works with Claude Code (`/sdd`) and Codex (`$sdd`, when the project skill is discovered). See [Platform support](#platform-support).
+
 Created by [**Malik Chohra**](https://malikchohra.com/start?utm_source=github&utm_medium=readme&utm_campaign=hub) · [Code Meet AI newsletter](https://codemeetai.substack.com?utm_source=github&utm_medium=readme&utm_campaign=newsletter)
 
 AI Native Builder. Build and run a one-person company with AI. Toptal AI Principal Engineer.
@@ -13,6 +17,12 @@ AI Native Builder. Build and run a one-person company with AI. Toptal AI Princip
 Sponsored by [AI Mobile Launcher](https://aimobilelauncher.com?utm_source=github&utm_medium=readme&utm_campaign=sponsor) and [CasaInnov](https://casainnov.com?utm_source=github&utm_medium=readme&utm_campaign=sponsor)
 
 </div>
+
+Shortest start, from the root of your project on a clean branch (not on npm, this runs straight from GitHub; full steps below):
+
+```sh
+npx -y github:chohra-med/spec-harness-oss#v0.7.0 init . integrate
+```
 
 ---
 
@@ -68,6 +78,12 @@ AI coding agents lose the project every session, mark their own homework, and re
 ## How a ticket moves
 
 <img src="docs/images/ticket-flow.svg" alt="Ticket, router, build, fresh checks, learn. Confirmed misses become rules that the next ticket starts with." width="100%">
+
+```mermaid
+flowchart LR
+    A["1. Plan<br/>approved plan binds the gate briefs by hash"] --> B["2. Build<br/>router sizes the ticket and picks the model tier"]
+    B --> C["3. Verify<br/>fresh tester, verifier and reviewer; green gates do not authorize a push"]
+```
 
 <br>
 
@@ -138,6 +154,18 @@ The harness has four moving parts that together make the system *converge* inste
   reframed: not a cron schedule, a learning schedule.*
 
 </details>
+
+<br>
+
+## How it compares
+
+Other tools work on the same problem. These lines use each project's own words. Check their pages for the current state.
+
+- [Spec Kit](https://github.com/github/spec-kit): "Build with a spec, fix a bug, or assess an idea". Backed by GitHub and widely used. Spec Harness adds a separate verifier and an edit guard hook.
+- [OpenSpec](https://github.com/Fission-AI/OpenSpec): "The most loved spec framework." A light "agree before you build" flow with a large following. Spec Harness adds a model router and independent gates.
+- [BMAD](https://github.com/bmad-code-org/BMAD-METHOD): "Agile AI Driven Development". A full set of agile roles for a whole team. Spec Harness is smaller and runs per ticket, with a light route for small fixes.
+- [Superpowers](https://github.com/obra/superpowers): "An agentic skills framework & software development methodology that works." A broad skills library with a big community. Spec Harness writes rules from your own codebase.
+- [Compound Engineering](https://github.com/EveryInc/compound-engineering): "AI skills that make each unit of engineering work easier than the last." Built around lessons that carry forward. Spec Harness also turns reviewed corrections into rules, and adds gates.
 
 <br>
 
