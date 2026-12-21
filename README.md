@@ -6,7 +6,7 @@
 
 </div>
 
-My open-source software factory, for when your coding agent says "done" and it isn't. It works with Claude Code (`/sdd`) and Codex (`$sdd`, when the project skill is discovered), in any stack. It ships rule packs for Expo, React Native and OWASP MASVS.
+My open-source software factory, for when your coding agent says "done" and it isn't. It works with Claude Code (`/sdd`), Cursor and Codex (`$sdd`, when the project skill is discovered), in any stack. It ships rule packs for Expo, React Native and OWASP MASVS.
 
 ## How do I start?
 
