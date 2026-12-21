@@ -77,9 +77,7 @@ The commands are real files you can open:
 
 Every command with its exact options: [docs/COMMANDS.md](./docs/COMMANDS.md). Install from a checkout, updating and what leaves your machine: [docs/REFERENCE.md](./docs/REFERENCE.md).
 
-## Is it free?
-
-Yes. Spec Harness is open source under the [MIT license](./LICENSE). It adds no dependency to your app and edits no application source during install.
+**Is it free?** Yes. Spec Harness is open source under the [MIT license](./LICENSE). It adds no dependency to your app and edits no application source during install.
 
 ## What next?
 
@@ -231,7 +229,7 @@ do, and an earlier registration of that file is removed. For `Edit`, `Write`, `M
 A block means run `/sdd`. `SDD_BYPASS=1` in the environment lets a call through and appends a line to
 `.spec-harness/bypass.log` only when the call would otherwise have been blocked; it is for the person's own
 decision, never for getting past a block that says run `/sdd`. If the hook itself fails it allows the call and
-prints a warning. This is a gate against mistakes, not a sandbox: `.claude/`, `.spec-harness/` and `specs/` stay
+prints a warning. This gate catches mistakes and is no sandbox. `.claude/`, `.spec-harness/` and `specs/` stay
 writable, so an agent can change the hook, its settings or a run state, `Bash` writes are not checked, and a
 session started in another folder does not load this repository's hook. `spec-harness update <target> --apply <digest>` registers the hook the same way and prints a `hook registration:` line. `spec-harness doctor <target>` reports `hook_registered` (OK only when the matcher is the expected one and the script is the shipped, executable hook), `hook_python` (python3 on PATH, or the hook fails open) and `runs_current` (open and expired runs).
 
