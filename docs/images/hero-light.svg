@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640" role="img" aria-labelledby="t d">
+  <title id="t">Spec Harness, my open-source AI software factory</title>
+  <desc id="d">A software factory in four parts. You decide: plan approval, push, merge. Agents do the work: plan, build, report. Gates check it: hooks, scripts, fresh reviewers. Files remember: facts, rules, receipts.</desc>
+  <g font-family="'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="2" y="2" width="1196" height="636" rx="28" fill="#F6F6F2" stroke="#0C0F0A" stroke-width="3"/>
+    <text x="56" y="72" font-size="24" font-weight="600" fill="#3F4638">Open source · MIT · Claude Code, Cursor, Codex</text>
+    <text x="54" y="162" font-size="92" font-weight="800" fill="#0C0F0A" letter-spacing="-3.6" xml:space="preserve">Spec  Harness</text>
+    <text x="56" y="224" font-size="40" font-weight="600" fill="#0C0F0A">My open-source</text>
+    <rect x="361" y="184" width="410" height="56" rx="10" fill="#CCF63A"/>
+    <text x="376" y="224" font-size="40" font-weight="800" fill="#0C0F0A" letter-spacing="-0.6" xml:space="preserve">AI  software  factory</text>
+    <rect x="56" y="280" width="248" height="304" rx="22" fill="#FFFFFF"/>
+    <path d="M56 360V302a22 22 0 0 1 22-22h204a22 22 0 0 1 22 22v58Z" fill="#FCEDE4"/>
+    <path d="M56 360h248" stroke="#E8A27A" stroke-width="5"/>
+    <rect x="56" y="280" width="248" height="304" rx="22" fill="none" stroke="#0C0F0A" stroke-width="3"/>
+    <g transform="translate(78 298)" fill="none" stroke="#0C0F0A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="22" cy="13" r="9"/><path d="M4 42v-3a13 13 0 0 1 13-13h10a13 13 0 0 1 13 13v3"/></g>
+    <text x="78" y="412" font-size="40" font-weight="800" fill="#0C0F0A" letter-spacing="-1.2" xml:space="preserve">You</text>
+    <text x="78" y="455" font-size="40" font-weight="800" fill="#0C0F0A" letter-spacing="-1.2" xml:space="preserve">decide</text>
+    <text x="78" y="512" font-size="28" font-weight="500" fill="#3F4638">plan approval,</text>
+    <text x="78" y="548" font-size="28" font-weight="500" fill="#3F4638">push, merge</text>
+    <rect x="336" y="280" width="248" height="304" rx="22" fill="#FFFFFF"/>
+    <path d="M336 360V302a22 22 0 0 1 22-22h204a22 22 0 0 1 22 22v58Z" fill="#E8F1FB"/>
+    <path d="M336 360h248" stroke="#7FA6DE" stroke-width="5"/>
+    <rect x="336" y="280" width="248" height="304" rx="22" fill="none" stroke="#0C0F0A" stroke-width="3"/>
+    <g transform="translate(358 298)" fill="none" stroke="#0C0F0A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="14" width="36" height="26" rx="8"/><path d="M22 14V5"/><circle cx="22" cy="4" r="2" fill="#0C0F0A"/><path d="M15 25v4M29 25v4"/></g>
+    <text x="358" y="412" font-size="40" font-weight="800" fill="#0C0F0A" letter-spacing="-1.2" xml:space="preserve">Agents  do</text>
+    <text x="358" y="455" font-size="40" font-weight="800" fill="#0C0F0A" letter-spacing="-1.2" xml:space="preserve">the  work</text>
+    <text x="358" y="512" font-size="28" font-weight="500" fill="#3F4638">plan, build,</text>
+    <text x="358" y="548" font-size="28" font-weight="500" fill="#3F4638">report</text>
+    <path d="M308 432h23" stroke="#0C0F0A" stroke-width="3.5" stroke-linecap="round"/><path d="m321 423 10 9-10 9" fill="none" stroke="#0C0F0A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="616" y="280" width="248" height="304" rx="22" fill="#FFFFFF"/>
+    <path d="M616 360V302a22 22 0 0 1 22-22h204a22 22 0 0 1 22 22v58Z" fill="#EEEAF8"/>
+    <path d="M616 360h248" stroke="#A794DB" stroke-width="5"/>
+    <rect x="616" y="280" width="248" height="304" rx="22" fill="none" stroke="#0C0F0A" stroke-width="3"/>
+    <g transform="translate(638 298)" fill="none" stroke="#0C0F0A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3 38 9v12c0 10-7 17-16 21C13 38 6 31 6 21V9Z"/><path d="m14 22 6 6 11-12"/></g>
+    <text x="638" y="412" font-size="40" font-weight="800" fill="#0C0F0A" letter-spacing="-1.2" xml:space="preserve">Gates</text>
+    <text x="638" y="455" font-size="40" font-weight="800" fill="#0C0F0A" letter-spacing="-1.2" xml:space="preserve">check  it</text>
+    <text x="638" y="512" font-size="28" font-weight="500" fill="#3F4638">hooks, scripts,</text>
+    <text x="638" y="548" font-size="28" font-weight="500" fill="#3F4638">fresh reviewers</text>
+    <path d="M588 432h23" stroke="#0C0F0A" stroke-width="3.5" stroke-linecap="round"/><path d="m601 423 10 9-10 9" fill="none" stroke="#0C0F0A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="896" y="280" width="248" height="304" rx="22" fill="#FFFFFF"/>
+    <path d="M896 360V302a22 22 0 0 1 22-22h204a22 22 0 0 1 22 22v58Z" fill="#E3F3E9"/>
+    <path d="M896 360h248" stroke="#6FBF8E" stroke-width="5"/>
+    <rect x="896" y="280" width="248" height="304" rx="22" fill="none" stroke="#0C0F0A" stroke-width="3"/>
+    <g transform="translate(918 298)" fill="none" stroke="#0C0F0A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h18l9 9v29H9Z"/><path d="M27 3v9h9"/><path d="M16 22h13M16 31h13"/></g>
+    <text x="918" y="412" font-size="40" font-weight="800" fill="#0C0F0A" letter-spacing="-1.2" xml:space="preserve">Files</text>
+    <text x="918" y="455" font-size="40" font-weight="800" fill="#0C0F0A" letter-spacing="-1.2" xml:space="preserve">remember</text>
+    <text x="918" y="512" font-size="28" font-weight="500" fill="#3F4638">facts, rules,</text>
+    <text x="918" y="548" font-size="28" font-weight="500" fill="#3F4638">receipts</text>
+    <path d="M868 432h23" stroke="#0C0F0A" stroke-width="3.5" stroke-linecap="round"/><path d="m881 423 10 9-10 9" fill="none" stroke="#0C0F0A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>
