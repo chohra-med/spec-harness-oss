@@ -7,7 +7,7 @@ set -u
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"
 cd "$ROOT" || exit 1
 FAILURES=0
-TAG="v0.7.0"
+TAG="v0.8.0"
 
 bare=$(grep -rn -E 'npx -y github:chohra-med/spec-harness-oss( |$|`|\\)' --exclude-dir=.git --exclude-dir=node_modules --exclude='pinned-refs-contract.sh' . || true)
 if [ -n "$bare" ]; then

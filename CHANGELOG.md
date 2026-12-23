@@ -5,6 +5,8 @@ All notable changes to this project are recorded here. The format follows
 
 ## Unreleased
 
+## 0.8.0 - 2027-01-04
+
 ### Added
 
 - `learn`: optional capture at the correction, a lesson list and a use log, described in `commands/learn.md`. `hooks/correction-reminder.py` is an optional prompt hook; the installer does not install or register it. `tests/correction-reminder-fixtures.sh` is new.
