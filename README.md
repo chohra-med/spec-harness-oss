@@ -4,6 +4,8 @@
 
 **My open-source AI software factory for iOS and Android apps. It runs on your machine, locks the plan you approved, and a separate verifier answers PASS or FAIL.**
 
+<a href="https://casainnov.com/spec-harness?utm_source=github&utm_medium=readme&utm_campaign=done_button"><img src="docs/images/done-button.gif" alt="A robot reaches for a big DONE button and a lid falls on it: prove it first. Tester and Verifier pass, the Reviewer finds a test that was edited to pass and sends the work back. After the fix all three pass, the lid opens and DONE goes down." width="640"></a>
+
 </div>
 
 ## How do I start?
