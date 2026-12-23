@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1><img src="docs/images/hero-light.png" alt="Spec Harness, my open-source AI software factory, in four parts: you decide (plan approval, push, merge), agents do the work (plan, build, report), gates check it (hooks, scripts, fresh reviewers), files remember (facts, rules, receipts)." width="100%"></h1>
+<h1><img src="docs/images/hero-pen.svg" alt="Spec Harness, my open-source AI software factory. A ticket rides one line through four parts: you decide (plan approval, push, merge), agents do the work (plan, build, report), gates check it (hooks, scripts, fresh reviewers), files remember (facts, rules, receipts). The next ticket starts with the new rule." width="100%"></h1>
 
 **My open-source AI software factory for iOS and Android apps. It runs on your machine, locks the plan you approved, and a separate verifier answers PASS or FAIL.**
 
@@ -42,7 +42,7 @@ Sponsored by [AI Mobile Launcher](https://aimobilelauncher.com?utm_source=github
 
 ## What does it do for me?
 
-Your coding agent says "done" and it isn't. It forgets your project every session, marks its own homework, and repeats the same mistakes. The four boxes in the picture are the fix.
+Your coding agent says "done" and it isn't. It forgets your project every session, marks its own homework, and repeats the same mistakes. The four parts in the picture are the fix.
 
 - **You decide.** Anything bigger than a small fix waits for you to approve its plan before code is written. Your approval stores the plan's SHA-256, so a plan that changes later fails the [run check](./docs/RUN-STATE.md). Green checks are not permission: a push, a merge or a release needs your own yes.
 - **Agents do the work.** A small model sizes the ticket, the strongest one plans and a fast, cheaper one builds.
@@ -51,11 +51,15 @@ Your coding agent says "done" and it isn't. It forgets your project every sessio
 
 Underneath are three layers, and each one removes a problem.
 
-<img src="docs/images/pillars-light.png" alt="Three layers, each standing on the one below. Memory bank: every session starts cold. Spec-driven development: a vague ask cannot be checked. Harness, on top: the AI marks its own homework." width="100%">
+<img src="docs/images/pillars-pen.svg" alt="Three layers, each standing on the one below. Memory bank: every session starts cold. Spec-driven development: a vague ask cannot be checked. Harness, on top: the AI marks its own homework." width="100%">
 
 ## How does a ticket move?
 
-<img src="docs/images/ticket-flow-light.png" alt="A ticket in five steps: you write it, a router sizes it as MICRO, LITE or FULL, agents plan and build it, fresh agents answer PASS or FAIL, and a reviewed miss becomes a rule for the next ticket." width="100%">
+<div align="center">
+
+<img src="docs/images/factory-pen.svg" alt="One ticket, add dark mode, goes through six steps in a sample app: ticket, plan, build, check, you decide, shipped. You say yes to the plan before any code. The check finds one screen that is still light and sends it back. That miss becomes a written rule, and the next plan starts with it." width="640">
+
+</div>
 
 A small model reads each ticket and sizes it, so the strong model only works on what needs it:
 
@@ -83,9 +87,9 @@ Every command with its exact options: [docs/COMMANDS.md](./docs/COMMANDS.md). In
 
 | | Free | Premium mobile edition | Custom |
 | --- | --- | --- | --- |
-| **For** | Anyone who builds with a coding agent | Bigger mobile teams | Startups that already have a product |
+| **For** | Anyone who builds with a coding agent | Bigger mobile teams | Startups and agencies with 5 to 30 developers |
 | **Today** | The whole factory in this repo | A list. No price and nothing to buy. It opens when enough teams join | A factory set up around your app by CasaInnov, by inquiry |
-| **Next step** | [Start here](#how-do-i-start) | [Join the list](https://aimobilelauncher.com/?utm_source=github&utm_medium=readme&utm_campaign=premium#premium) | [5 free calls until 10 January 2027](https://casainnov.com/casa-factory?utm_source=github&utm_medium=readme&utm_campaign=custom#waitlist) |
+| **Next step** | [Start here](#how-do-i-start) | [Join the list](https://aimobilelauncher.com/?utm_source=github&utm_medium=readme&utm_campaign=premium#premium) | [5 free 30-minute calls until 31 January 2027](https://casainnov.com/casa-factory?utm_source=github&utm_medium=readme&utm_campaign=custom#waitlist) |
 
 ## What next?
 
@@ -93,6 +97,7 @@ Every command with its exact options: [docs/COMMANDS.md](./docs/COMMANDS.md). In
 - **Using an agent?** Point it here and say "read AGENTS.md in this repository and add Spec Harness to my project at `<path>`". [`AGENTS.md`](./AGENTS.md) covers install, workflow and where things live.
 - **Existing project with its own `CLAUDE.md`?** Follow [docs/GETTING-STARTED.md](./docs/GETTING-STARTED.md): ten steps from a clean branch to a first verified ticket, and how to undo it.
 - Ticket state you can resume: `spec-harness run-state --check <ticket>` ([docs/RUN-STATE.md](./docs/RUN-STATE.md)).
+- **Did it go wrong, or is something missing?** [Open an issue](https://github.com/chohra-med/spec-harness-oss/issues/new) and tell me what your agent did. One line is enough.
 
 ## Uninstall
 
