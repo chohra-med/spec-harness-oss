@@ -193,8 +193,9 @@ below and [Undo](#undo).
 ### 3. Existing instruction files
 
 If `CONFLICTS` lists `CLAUDE.md` or `AGENTS.md`, your own file was kept and it does not mention
-the harness yet, so your client will not load the harness rules. Add this block to your
-`CLAUDE.md` (and to `AGENTS.md` if Codex or another client reads that one):
+the harness yet, so your client will not load the harness rules. Add this block to both
+`CLAUDE.md` and `AGENTS.md`: a tool that reads only `AGENTS.md` (Codex, for example) otherwise
+never sees the harness. `doctor` reports it as `guards.agents_names_route`:
 
 ```markdown
 ## Spec Harness

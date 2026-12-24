@@ -127,7 +127,7 @@ red("stale rules output", lambda: fx.write(rules, rules_text + "\nhuman edit\n")
 # guards: a separate field. It never changes structural or the exit code; each guard is OK, MISSING or
 # NOT_APPLICABLE with a one-line note.
 OLD_GUARDS = ("claude_imports_agents", "hook_registered", "lens_present", "memory_complete")
-GUARDS = OLD_GUARDS + ("hook_python", "runs_current")
+GUARDS = OLD_GUARDS + ("hook_python", "runs_current", "agents_names_route")
 
 
 def old_keys(guards):
@@ -302,6 +302,27 @@ assert guards_of(target)[0]["claude_imports_agents"] == "MISSING"
 target = variant("no-agents-md"); (target / "AGENTS.md").unlink()
 g, notes, *_ = guards_of(target)
 assert g["claude_imports_agents"] == "NOT_APPLICABLE" and "AGENTS.md" in notes["claude_imports_agents"], (g, notes)
+# agents_names_route: a tool that reads only AGENTS.md learns the harness route only if AGENTS.md names it. The doctor accepts
+# the route in either file for structural, so a target whose CLAUDE.md names it and whose AGENTS.md does not stays READY and exits 0.
+route_only_in_claude = tmp / "route-only-in-claude"
+shutil.copytree(ready, route_only_in_claude, symlinks=True)
+fx.write(route_only_in_claude / "CLAUDE.md", "# Own file\n@AGENTS.md\nFeature work goes through `.claude/commands/sdd.md`.\n")
+fx.write(route_only_in_claude / "AGENTS.md", "# Agents\nOld instructions only.\n")
+g, notes, report, code = guards_of(route_only_in_claude)
+assert g["agents_names_route"] == "MISSING" and ".claude/commands/sdd.md" in notes["agents_names_route"] and "reads only AGENTS.md" in notes["agents_names_route"], (g, notes)
+assert report["startup_route_in"] == ["CLAUDE.md"], report["startup_route_in"]
+assert report["structural"] == "READY" and code == 0, (report["structural"], code, report["structural_reasons"])
+g, notes, report, code = guards_of(ready)
+assert g["agents_names_route"] == "OK" and report["structural"] == "READY" and code == 0, (g, notes)
+target = variant("agents-names-route-fresh")
+assert guards_of(target)[0]["agents_names_route"] == "OK", "the shipped AGENTS.md template names the route"
+target = variant("agents-route-gone"); fx.write(target / "AGENTS.md", "# Own file\nNo route here.\n")
+assert guards_of(target)[0]["agents_names_route"] == "MISSING"
+target = variant("agents-md-gone-for-route"); (target / "AGENTS.md").unlink()
+g, notes, *_ = guards_of(target)
+assert g["agents_names_route"] == "NOT_APPLICABLE" and "AGENTS.md" in notes["agents_names_route"], (g, notes)
+print("PASS: agents_names_route is MISSING when only CLAUDE.md names the route (structural stays READY), OK when AGENTS.md names it, NOT_APPLICABLE without AGENTS.md")
+
 target = variant("no-lens"); (target / "ai_rules/review-lens.md").unlink()
 assert guards_of(target)[0]["lens_present"] == "MISSING"
 target = variant("linked-lens"); (target / "ai_rules/review-lens.md").unlink(); (target / "ai_rules/review-lens.md").symlink_to(target / "AGENTS.md")
@@ -314,6 +335,15 @@ for name in ("00-description", "01-brief", "10-product", "20-system", "30-tech",
     fx.write(target / f".memory/{name}.md", filled)
 assert guards_of(target)[0]["memory_complete"] == "OK"
 print("PASS: import, lens and memory guards each fail in their own state and pass in theirs")
+
+# docs/GUARDRAILS.md says the edit guard is a Claude Code hook and what that means in a tool that does not run it,
+# without naming a hook event of another tool (unverified).
+guardrails = (harness / "docs/GUARDRAILS.md").read_text(encoding="utf-8")
+flat = " ".join(guardrails.split())
+for phrase in ("The edit guard (`hooks/sdd-gate.sh`) is a Claude Code hook.", "nothing blocks a source edit before `/sdd`", "Do not report a ticket as guarded in such a tool."):
+    assert phrase in flat, "docs/GUARDRAILS.md is missing: " + phrase
+assert "Codex" not in flat.split("The edit guard (")[1].split("## Layer 3")[0], "the guard paragraph names a specific other tool"
+print("PASS: docs/GUARDRAILS.md says the edit guard is Claude Code only and names no other tool's hook event")
 
 # Planted modules in the working directory do not change the report.
 cwd = tmp / "planted-cwd"

@@ -26,6 +26,11 @@ then tests their stated invariants in a separate context. Its report covers thos
 checks; it does not certify every application path. Findings can be captured and classified through
 `learn`, whose approval step controls whether canonical policy changes.
 
+The edit guard (`hooks/sdd-gate.sh`) is a Claude Code hook. In a tool that does not run it, nothing
+blocks a source edit before `/sdd`: the rule in `AGENTS.md` and the independent verifier are the only
+checks. `doctor` shows the guard as `NOT_APPLICABLE` or `MISSING` there. Do not report a ticket as
+guarded in such a tool.
+
 ## Layer 3: Delivery authority and connected actions
 
 [`ship`](../commands/ship.md) reads the feature packet, source revision, and gate records. Fresh

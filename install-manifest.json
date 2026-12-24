@@ -388,7 +388,7 @@
       "source": "commands/doctor.md",
       "render": "copy",
       "tokens": [],
-      "sha256": "ca8e1ff8ee23b80478d76c8d91c1dd12045518e338dd1d482113523e547bccb4",
+      "sha256": "299400c525d7a56ae13877ee4e8223c5ec41d20a6b437720757946b134805219",
       "mode": "0644"
     },
     {
@@ -754,7 +754,7 @@
       "tokens": [
         "{{PROJECT_NAME}}"
       ],
-      "sha256": "b12afdd522f45afd74c67d1471640ef10deaf39ba68298e0861365b5dbe35612",
+      "sha256": "aff3a7a516a088fcdaa4ece1131f05f325b23fbc16a368b34bfad018215a36da",
       "mode": "0644"
     },
     {

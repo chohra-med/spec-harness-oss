@@ -14,6 +14,12 @@ the protected paths, stop conditions, retry limit, and stack rules below are der
 project's own policies and code, then reviewed. Do not report the harness READY while any setup
 or acceptance work remains.
 
+## Start here (every tool)
+
+Setup status is in `SPEC-HARNESS.md`. Before a code edit read `ai_rules/rules/frequent_rules.md`,
+`.memory/40-active.md` and the nearest `RULES.md`. Ticket work follows the shared procedure
+`.claude/commands/sdd.md`; a tool without the `/sdd` command opens `.agents/skills/sdd/SKILL.md` and follows it.
+
 ## Hard constraints (never violate)
 
 - Never run a destructive or merge action (`rm -rf`, `git push`, schema drop) without the
