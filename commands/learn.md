@@ -53,6 +53,52 @@ adopted rule file, directly after the conflicting rule. Scope the carve-out as n
 `.memory/60-decisions.md`. Only then report `LEARNED`, with the carve-out as the applied file. If the
 decision keeps the rule, leave the rule unchanged and record the lesson as rejected with the decision.
 
+## Capture at the correction, and the lesson list
+
+The procedure above runs when someone starts it. These three habits make the capture happen at the
+moment of a correction and make later tickets read what was learned. They add no status and no
+authority: review and approval stay as steps 4 and 5 say.
+
+1. **Capture at the correction.** When the person corrects the work in the middle of a ticket,
+   append one dated entry to `.memory/80-feedback.md` at once, marked `Status: pending`, with the
+   person's words verbatim, what the session did and the likely owner file. Then continue the
+   ticket. Change no rule at that moment. At the end of the ticket, list every entry still marked
+   pending and run `learn` on each (steps 2 to 5).
+2. **The lesson list.** When a rule is applied (step 5), add one row to `learning/lessons/LESSONS.md`:
+   an ID, when it applies, the rule in a few words, its canonical owner, its status and the date.
+   Read the list at the start of every ticket and open the owner of each row whose "When" matches.
+   The row is a pointer; the owner holds the rule. Keep the list under 40 rows; over that, propose
+   merges to the review authority and never drop a row silently.
+3. **The use log.** After following a lesson, append one line to `learning/lessons/uses.md`:
+   `<date and time> | <lesson ID> | <role or tool> | followed / blocked-a-miss / not-followed | <evidence>`.
+   A line is evidence for a later review. On its own it never changes a lesson's status.
+
+`learn` is read when it runs, so on their own these habits reach no ticket. A project that wants them
+adds two lines to its own `AGENTS.md`; the installer does not add them:
+
+```markdown
+- At the start of every ticket, read `learning/lessons/LESSONS.md` when it exists and open the owner of each row whose "When" matches.
+- When the person corrects the work, append one entry marked `Status: pending` to `.memory/80-feedback.md`, then continue. At the end of the ticket, run `learn` on every pending entry.
+```
+
+`LESSONS.md` and `uses.md` are for the agents. The optional human lesson notes in the same folder
+(see "Human learning" below) are a different thing and keep their own files.
+
+Shape of the list, with invented example rows:
+
+```markdown
+| ID | When | Rule | Owner | Status | Since |
+|---|---|---|---|---|---|
+| L01 | EXAMPLE: adding a dependency | Check the allowed list before installing | `ai_rules/rules/frequent_rules.md`, Packages | applied | 2030-01-10 |
+| L02 | EXAMPLE: writing a test for a date | Fix the clock in the test; never read the real time | nearest `RULES.md`, Testing | applied | 2030-01-12 |
+```
+
+`hooks/correction-reminder.py` is an optional Claude Code prompt hook for habit 1. When a message
+reads as a correction it prints one line that asks for the pending entry. It writes nothing and exits
+0 on any error. The installer does not install or register it; a project that wants it copies the
+file and adds it as a `UserPromptSubmit` command hook. Other tools have no such hook: there the
+session decides when a message is a correction.
+
 ## Human learning (optional)
 
 After review, a reusable technique may be recorded in `learning/NOTES.md` or
