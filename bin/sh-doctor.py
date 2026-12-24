@@ -7,8 +7,9 @@ It reports three separate fields, because they are separate facts:
 - client: whether the coding client actually loads the startup files. Doctor can see that a startup
   route is written down, not that a client follows it, so it reports NOT_ASSESSED with that evidence.
 
-- guards: a separate field with six checks that keep the V1 setup from silently breaking
-  (`claude_imports_agents`, `hook_registered`, `lens_present`, `memory_complete`) plus two about the
+- guards: a separate field with seven checks that keep the V1 setup from silently breaking
+  (`claude_imports_agents`, `hook_registered`, `lens_present`, `memory_complete`), `agents_names_route`
+  (a tool that reads only AGENTS.md learns the harness route only if AGENTS.md names it), plus two about the
   edit guard hook: `hook_python` (python3 on PATH, or the hook fails open) and `runs_current` (open and
   expired runs and tickets, listed). `hook_registered` is OK only when the registered matcher equals the
   registrar's and the registrar accepts the staged script (the shipped bytes, executable). Each is OK, MISSING or NOT_APPLICABLE, with a one-line note in `guards_notes`. Guards never change structural or the
@@ -112,10 +113,10 @@ def inspect(root):
 
 
 def guards(root):
-    """Six checks, each (status, one-line note). Read only; every file goes through sh_safe_io."""
+    """Seven checks, each (status, one-line note). Read only; every file goes through sh_safe_io."""
     out = {}
     # 1. Claude Code reads CLAUDE.md, not AGENTS.md, so CLAUDE.md must import it.
-    agents, _ = classify(root, "AGENTS.md")
+    agents, agents_text = classify(root, "AGENTS.md")
     claude, claude_text = classify(root, "CLAUDE.md")
     if agents == "MISSING":
         out["claude_imports_agents"] = ("NOT_APPLICABLE", "no AGENTS.md, so there is nothing for CLAUDE.md to import")
@@ -125,6 +126,15 @@ def guards(root):
         out["claude_imports_agents"] = ("MISSING", "CLAUDE.md is missing, so Claude Code does not load AGENTS.md")
     else:
         out["claude_imports_agents"] = ("MISSING", "CLAUDE.md does not contain @AGENTS.md, so Claude Code does not load AGENTS.md")
+    # 1b. A tool that reads only AGENTS.md learns the harness route only if AGENTS.md names it (CLAUDE.md alone is not enough).
+    if agents == "MISSING":
+        out["agents_names_route"] = ("NOT_APPLICABLE", "no AGENTS.md, so there is no file for a tool that reads only AGENTS.md")
+    elif agents_text is not None and ROUTE in agents_text:
+        out["agents_names_route"] = ("OK", f"AGENTS.md names {ROUTE}")
+    elif agents_text is None:
+        out["agents_names_route"] = ("MISSING", f"AGENTS.md is {agents.lower()}, so it was not checked for {ROUTE}")
+    else:
+        out["agents_names_route"] = ("MISSING", f"AGENTS.md does not name {ROUTE}, so a tool that reads only AGENTS.md does not learn the harness route")
     # 2. The edit guard hook: registered in settings.local.json and the script is there and executable.
     route, _ = classify(root, ROUTE)
     if route == "MISSING":
