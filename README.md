@@ -18,10 +18,10 @@ It works with Claude Code (`/sdd`), Cursor and Codex (`$sdd`, when the project s
    git switch -c spec-harness-setup
    ```
 
-2. Stage the harness (v0.7.0). It adds files, merges one edit guard hook entry into `.claude/settings.local.json`, and reports `PENDING`. It writes no project rules and never touches your app source. Not on npm: this runs straight from GitHub.
+2. Stage the harness (v0.8.0). It adds files, merges one edit guard hook entry into `.claude/settings.local.json`, and reports `PENDING`. It writes no project rules and never touches your app source. Not on npm: this runs straight from GitHub.
 
    ```sh
-   npx -y github:chohra-med/spec-harness-oss#v0.7.0 init . integrate
+   npx -y github:chohra-med/spec-harness-oss#v0.8.0 init . integrate
    ```
 
 3. Review it with `git status`, then commit it on the branch.
