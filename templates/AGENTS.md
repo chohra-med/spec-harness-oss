@@ -22,7 +22,7 @@ Setup status is in `SPEC-HARNESS.md`. Before a code edit read `ai_rules/rules/fr
 
 ## Hard constraints (never violate)
 
-- Never run a destructive or merge action (`rm -rf`, `git push`, schema drop, a release build, a store submission, an over-the-air publish) without the
+- Never run a destructive, merge or externally consequential action (`rm -rf`, `git push`, schema drop, a release build, a store submission, an over-the-air publish, an app update sent to users without a store release) without the
   person's explicit approval for that action and a passing **verifier** result.
 - Never touch protected paths: `{{PROTECTED_PATHS}}`.
 - Never invent an import, function, type, or component. Confirm it exists (grep/Read/index)

@@ -825,14 +825,18 @@ def linked_tree_contract(sdd_text, adapter_text):
         and "Confirm that checkout holds `SPEC-HARNESS.md`" in sdd_text
         and "record in the packet which checkout the instructions came from" in sdd_text
         and "the gate stays PENDING" in sdd_text
+        and "is not loaded in a session started in the linked working tree" in sdd_text
+        and "use the main checkout's copy by its absolute path" in sdd_text
+        and "record why and ask the person" in sdd_text
         and 'section "Linked working trees"' in adapter_text
+        and "never in an agent app's own folder" in sdd_text
     )
 
 def hard_constraint_contract(agents_text):
     """The first hard-constraint bullet names a build, a store submission and a publish next to the destructive actions."""
     start = agents_text.find("## Hard constraints")
     bullet = agents_text[start:].split("\n- ", 2)[1] if start >= 0 else ""
-    return all(x in bullet for x in ("a release build", "a store submission", "an over-the-air publish"))
+    return all(x in bullet for x in ("a release build", "a store submission", "an over-the-air publish", "externally consequential"))
 
 def codex_router_contract(sdd_text):
     """Both provider columns name a smaller model for the tester, the router and the MICRO verifier after a semicolon."""
@@ -845,7 +849,9 @@ agents_template = (root / "templates/AGENTS.md").read_text()
 require(linked_tree_contract(d["sdd"], sdd_adapter), "shared route and Codex adapter describe the linked working tree route")
 require(not linked_tree_contract(d["sdd"].replace("### Linked working trees", "### Planted heading"), sdd_adapter), "RED control: shared route without the linked working tree section")
 require(not linked_tree_contract(d["sdd"], sdd_adapter.replace('section "Linked working trees"', "[planted omission]")), "RED control: Codex adapter without the pointer to the linked working tree section")
+require(linked_tree_contract(d["sdd"].replace("is not loaded in a session started in the linked working tree", "[planted omission]"), sdd_adapter) is False, "RED control: shared route without the edit guard sentence")
 require(hard_constraint_contract(agents_template), "template hard constraints name a release build, a store submission and a publish")
+require(not hard_constraint_contract(agents_template.replace("externally consequential", "[planted omission]")), "RED control: hard constraints without the externally consequential wording")
 require(not hard_constraint_contract(agents_template.replace("a store submission", "[planted omission]")), "RED control: hard constraints without the store submission")
 require(codex_router_contract(d["sdd"]), "tier table names a smaller tester and router model in the Codex column too")
 require(not codex_router_contract(d["sdd"].replace("`gpt-6.1-terra`; `gpt-6-luna` for the tester, the router and the MICRO verifier", "`gpt-6-luna`")), "RED control: Codex fast cell names one model only")

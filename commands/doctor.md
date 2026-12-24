@@ -19,7 +19,7 @@ Guards (below) never change `structural` or the exit code.
 | `structural` | The staged files are present and filled, a startup route is written down and `generate-agents --check` prints READY. |
 | `semantic` | Always `NOT_ASSESSED`. Only a separate fresh reviewer can say whether the generated rules are true. |
 | `client` | Always `NOT_ASSESSED`. Doctor sees that a route is written down, not that a client follows it. |
-| `guards` | Six checks that keep the setup from breaking quietly. Each value is `OK`, `MISSING` or `NOT_APPLICABLE`; `guards_notes` gives one line of reason for each. |
+| `guards` | Seven checks that keep the setup from breaking quietly. Each value is `OK`, `MISSING` or `NOT_APPLICABLE`; `guards_notes` gives one line of reason for each. |
 | `paths`, `synthesis_check`, `prerequisites`, `platform` | The evidence behind the fields above. |
 
 When `index` is `STALE`, its note depends on the record doctor read. For the JSON inventory
