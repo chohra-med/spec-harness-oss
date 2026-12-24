@@ -20,7 +20,9 @@ project-specific role and skill paths. Do not maintain a second copy of those ge
 
 ### Linked working trees
 
-When the person asked for a linked git working tree and the harness files are not in it (a project that keeps them untracked has them only in its main checkout), find the main checkout: `git rev-parse --path-format=absolute --git-common-dir` prints its `.git` folder. Confirm that checkout holds `SPEC-HARNESS.md`, then read the procedure, the roles and the rule files from there by absolute path. Write the packet and the code in the working tree you were given, and record in the packet which checkout the instructions came from. If the main checkout has no harness either, the gate stays PENDING.
+Create a ticket's linked working tree inside the repository, in a folder git ignores (for example `<repository>/.worktrees/<name>`), never in an agent app's own folder such as `~/.codex/worktrees`; a link to it from that folder is fine.
+
+When the person asked for a linked git working tree and the harness files are not in it (a project that keeps them untracked has them only in its main checkout), find the main checkout: `git rev-parse --path-format=absolute --git-common-dir` prints its `.git` folder. Confirm that checkout holds `SPEC-HARNESS.md`, then read the procedure, the roles and the rule files from there by absolute path. Write the packet and the code in the working tree you were given, and record in the packet which checkout the instructions came from (the `ticket.md` for a MICRO ticket). The main checkout is the folder that contains the printed `.git` folder. The harness is `SPEC-HARNESS.md` with the `.claude/`, `.agents/` and `ai_rules/` folders. Where this procedure names a helper script by a relative path, use the main checkout's copy by its absolute path. The edit guard hook comes from the main checkout's settings and is not loaded in a session started in the linked working tree, so it does not run there. Say so in the packet. If the main checkout has no harness either, the gate stays PENDING: record why and ask the person.
 
 ## 1. Check the route and project state
 

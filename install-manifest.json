@@ -228,7 +228,7 @@
       "source": "commands/sdd.md",
       "render": "copy",
       "tokens": [],
-      "sha256": "3e3132c33fe28493ce7582526a1a63b8d234497c63bbb5887d7f1249347c6c94",
+      "sha256": "023b3aa127f71f79d322f906b405d0147f5ca28e7fbd1fc35820c345a6d0fe70",
       "mode": "0644"
     },
     {
@@ -388,7 +388,7 @@
       "source": "commands/doctor.md",
       "render": "copy",
       "tokens": [],
-      "sha256": "299400c525d7a56ae13877ee4e8223c5ec41d20a6b437720757946b134805219",
+      "sha256": "b823f8100188bf40ad0368f15315f15f89a601662d5a4973376f8e7c5a28315a",
       "mode": "0644"
     },
     {
@@ -754,7 +754,7 @@
       "tokens": [
         "{{PROJECT_NAME}}"
       ],
-      "sha256": "fa3cfbc150155744befa70ae47ee579dc031606ef3dc64bf725d0bdeb00b1af7",
+      "sha256": "14e62133425d767b7ddd8d69f454189acfae124d2bdbdb7cb158830a8139c69b",
       "mode": "0644"
     },
     {
