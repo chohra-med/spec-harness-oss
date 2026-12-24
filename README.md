@@ -1,16 +1,16 @@
 <div align="center">
 
-<h1><img src="docs/images/hero.svg" alt="Spec Harness: AI coding with a checker that says PASS or FAIL" width="100%"></h1>
+<h1><img src="docs/images/hero-pen.svg" alt="Spec Harness, my open-source AI software factory. A ticket rides one line through four parts: you decide (plan approval, push, merge), agents do the work (plan, build, report), gates check it (hooks, scripts, fresh reviewers), files remember (facts, rules, receipts). The next ticket starts with the new rule." width="100%"></h1>
 
-**A free, MIT-licensed spec-driven workflow for people who build iOS and Android apps with AI coding agents. A separate verifier checks the goal and answers PASS or FAIL.**
+**My open-source AI software factory for iOS and Android apps. It runs on your machine, locks the plan you approved, and a separate verifier answers PASS or FAIL.**
+
+<a href="https://casainnov.com/spec-harness?utm_source=github&utm_medium=readme&utm_campaign=done_button"><img src="docs/images/done-button.gif" alt="A robot reaches for a big DONE button and a lid falls on it: prove it first. Tester and Verifier pass, the Reviewer finds a test that was edited to pass and sends the work back. After the fix all three pass, the lid opens and DONE goes down." width="640"></a>
 
 </div>
 
-My open-source software factory, for when your coding agent says "done" and it isn't. It works with Claude Code (`/sdd`), Cursor and Codex (`$sdd`, when the project skill is discovered), in any stack. It ships rule packs for Expo, React Native and OWASP MASVS.
-
 ## How do I start?
 
-You need Bash, git and Python 3.11+. Node is needed only for `npx`. Run these from the root of your app project.
+It works with Claude Code (`/sdd`), Cursor and Codex (`$sdd`, when the project skill is discovered), in any stack, and it ships rule packs for Expo, React Native and OWASP MASVS. You need Bash, git and Python 3.11+. Node is needed only for `npx`. Run these from the root of your app project.
 
 1. Start on a clean branch:
 
@@ -42,18 +42,24 @@ Sponsored by [AI Mobile Launcher](https://aimobilelauncher.com?utm_source=github
 
 ## What does it do for me?
 
-Coding agents lose your project every session, mark their own homework, and repeat the same mistakes. Spec Harness gives you four fixes.
+Your coding agent says "done" and it isn't. It forgets your project every session, marks its own homework, and repeats the same mistakes. The four parts in the picture are the fix.
 
-- **Memory that survives the session.** A `.memory/` bank and a codebase index, so the agent starts each ticket knowing the app.
-- **Rules from your own code.** `/sdd init` derives rules and roles from your source and cites the lines it used. Review them before you trust them.
-- **A verifier that is not the builder.** A fresh agent checks the ticket's goal against evidence and returns `RESULT: PASS` or `RESULT: FAIL`. A tester, a reviewer and an edit guard hook sit around it.
-- **A learning loop.** A confirmed miss becomes a reviewed rule that the next ticket starts with.
+- **You decide.** Anything bigger than a small fix waits for you to approve its plan before code is written. Your approval stores the plan's SHA-256, so a plan that changes later fails the [run check](./docs/RUN-STATE.md). Green checks are not permission: a push, a merge or a release needs your own yes.
+- **Agents do the work.** A small model sizes the ticket, the strongest one plans and a fast, cheaper one builds.
+- **Gates check it.** A fresh agent that did not build the change checks the ticket's goal against evidence and returns `RESULT: PASS` or `RESULT: FAIL`. A tester, a reviewer and an edit guard hook sit around it.
+- **Files remember.** A `.memory/` bank and a codebase index, so the agent starts each ticket knowing the app. `/sdd init` derives rules and roles from your source and cites the lines it used. Review them before you trust them. A confirmed miss becomes a reviewed rule that the next ticket starts with.
 
-<img src="docs/images/pillars.svg" alt="Three pillars: the memory bank at the bottom, spec-driven development in the middle, the harness on top." width="100%">
+Underneath are three layers, and each one removes a problem.
+
+<img src="docs/images/pillars-pen.svg" alt="Three layers, each standing on the one below. Memory bank: every session starts cold. Spec-driven development: a vague ask cannot be checked. Harness, on top: the AI marks its own homework." width="100%">
 
 ## How does a ticket move?
 
-<img src="docs/images/ticket-flow.svg" alt="Ticket, router, build, fresh checks, learn. Confirmed misses become rules that the next ticket starts with." width="100%">
+<div align="center">
+
+<img src="docs/images/factory-pen.svg" alt="One ticket, add dark mode, goes through six steps in a sample app: ticket, plan, build, check, you decide, shipped. You say yes to the plan before any code. The check finds one screen that is still light and sends it back. That miss becomes a written rule, and the next plan starts with it." width="640">
+
+</div>
 
 A small model reads each ticket and sizes it, so the strong model only works on what needs it:
 
@@ -65,7 +71,7 @@ A small model reads each ticket and sizes it, so the strong model only works on 
 
 <sub>The software factory flow, from a request to human review (sample app, sped up). <a href="https://casainnov.com/assets/factory-film-general.html">Watch the full 60-second film</a>.</sub>
 
-## What is in the repo?
+## What do I get, and is it free?
 
 The commands are real files you can open:
 
@@ -77,7 +83,13 @@ The commands are real files you can open:
 
 Every command with its exact options: [docs/COMMANDS.md](./docs/COMMANDS.md). Install from a checkout, updating and what leaves your machine: [docs/REFERENCE.md](./docs/REFERENCE.md).
 
-**Is it free?** Yes. Spec Harness is open source under the [MIT license](./LICENSE). It adds no dependency to your app and edits no application source during install.
+**Is it free?** Yes. Spec Harness is open source under the [MIT license](./LICENSE). It adds no dependency to your app and edits no application source during install. There are two more doors, both for teams.
+
+| | Free | Premium mobile edition | Custom |
+| --- | --- | --- | --- |
+| **For** | Anyone who builds with a coding agent | Bigger mobile teams | Startups and agencies with 5 to 30 developers |
+| **Today** | The whole factory in this repo | A list. No price and nothing to buy. It opens when enough teams join | A factory set up around your app by CasaInnov, by inquiry |
+| **Next step** | [Start here](#how-do-i-start) | [Join the list](https://aimobilelauncher.com/?utm_source=github&utm_medium=readme&utm_campaign=premium#premium) | [5 free 30-minute calls until 31 January 2027](https://casainnov.com/casa-factory?utm_source=github&utm_medium=readme&utm_campaign=custom#waitlist) |
 
 ## What next?
 
@@ -85,6 +97,7 @@ Every command with its exact options: [docs/COMMANDS.md](./docs/COMMANDS.md). In
 - **Using an agent?** Point it here and say "read AGENTS.md in this repository and add Spec Harness to my project at `<path>`". [`AGENTS.md`](./AGENTS.md) covers install, workflow and where things live.
 - **Existing project with its own `CLAUDE.md`?** Follow [docs/GETTING-STARTED.md](./docs/GETTING-STARTED.md): ten steps from a clean branch to a first verified ticket, and how to undo it.
 - Ticket state you can resume: `spec-harness run-state --check <ticket>` ([docs/RUN-STATE.md](./docs/RUN-STATE.md)).
+- **Did it go wrong, or is something missing?** [Open an issue](https://github.com/chohra-med/spec-harness-oss/issues/new) and tell me what your agent did. One line is enough.
 
 ## Uninstall
 
