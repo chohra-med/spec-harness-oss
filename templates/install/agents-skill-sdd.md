@@ -9,6 +9,7 @@ This is a thin Codex project-skill adapter. Read and follow `.claude/commands/sd
 shared procedure, including its feature-specific goal, Ponytail, Grill Me, fresh-context gate and
 merger-authority requirements. Use only bound role and skill paths named by
 `.claude/agents/.init-synthesis.json`; do not copy project-specific guidance here.
+In a linked working tree that lacks the harness files, follow the section "Linked working trees" of that procedure.
 
 If this client cannot discover or delegate the requested role, report the capability as
 UNVERIFIED and follow the shared manual handoff with truly separate contexts, or leave the gate

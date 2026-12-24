@@ -60,7 +60,7 @@
       "source": "templates/install/agents-skill-sdd.md",
       "render": "copy",
       "tokens": [],
-      "sha256": "52e55547267625417c924c84e468b727b77949355396a3b0f26c648e23ad0514",
+      "sha256": "568763cc39981c6686ae58ff7c3483ca2b5dee6ad47a800693085f64bd366299",
       "mode": "0644"
     },
     {
@@ -228,7 +228,7 @@
       "source": "commands/sdd.md",
       "render": "copy",
       "tokens": [],
-      "sha256": "221251247827f2dfa35b08f64567c737ec62979484ae2b59797a971bb7a69cce",
+      "sha256": "3e3132c33fe28493ce7582526a1a63b8d234497c63bbb5887d7f1249347c6c94",
       "mode": "0644"
     },
     {
@@ -754,7 +754,7 @@
       "tokens": [
         "{{PROJECT_NAME}}"
       ],
-      "sha256": "aff3a7a516a088fcdaa4ece1131f05f325b23fbc16a368b34bfad018215a36da",
+      "sha256": "fa3cfbc150155744befa70ae47ee579dc031606ef3dc64bf725d0bdeb00b1af7",
       "mode": "0644"
     },
     {

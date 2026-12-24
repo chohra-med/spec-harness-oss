@@ -18,6 +18,10 @@ The installed shared procedure is `.claude/commands/sdd.md`. The Codex skill at
 `.claude/commands/spec-harness/` own detailed stages; the synthesis receipt owns the target's
 project-specific role and skill paths. Do not maintain a second copy of those generated rules.
 
+### Linked working trees
+
+When the person asked for a linked git working tree and the harness files are not in it (a project that keeps them untracked has them only in its main checkout), find the main checkout: `git rev-parse --path-format=absolute --git-common-dir` prints its `.git` folder. Confirm that checkout holds `SPEC-HARNESS.md`, then read the procedure, the roles and the rule files from there by absolute path. Write the packet and the code in the working tree you were given, and record in the packet which checkout the instructions came from. If the main checkout has no harness either, the gate stays PENDING.
+
 ## 1. Check the route and project state
 
 For `init`, first open `learning_human.html` for the user as `init.md` describes, then follow `.claude/commands/spec-harness/init.md`,
@@ -106,8 +110,8 @@ provider means filling one column. A `Model tiers` table in the target's own `AG
 
 | Tier | Roles | Claude | Codex/OpenAI |
 |---|---|---|---|
-| strong | planner, finisher, merger | `opus` | `gpt-6-sol` |
-| fast | implementer, tester, researcher, documenter, router | `sonnet`; `haiku` for the tester, the router and the MICRO verifier | `gpt-6-luna` |
+| strong | planner, finisher, merger | `opus` | `gpt-6.1-sol` |
+| fast | implementer, tester, researcher, documenter, router | `sonnet`; `haiku` for the tester, the router and the MICRO verifier | `gpt-6.1-terra`; `gpt-6-luna` for the tester, the router and the MICRO verifier |
 | review | verifier (fast on MICRO, see `Size picks the tiers`), reviewer, architect, learner, design and workflow testers, plan goldfish | strong when budget allows, otherwise fast | same rule |
 
 - **Route small.** `sdd-router` runs on the smallest model in the fast cell: the model named after

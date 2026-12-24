@@ -817,6 +817,38 @@ require(not micro_stage_contract(d["sdd"].replace("`sdd-verifier`, dispatched on
 require(tier_contract(d["plan"]), "plan route asks for tiers and names no model")
 models = role_models(root)
 require(frontmatter_matches_table(d["sdd"], models), "role frontmatter matches the Claude column of the tier table")
+
+def linked_tree_contract(sdd_text, adapter_text):
+    """A linked working tree without the harness files finds them in the main checkout; the Codex adapter points to it."""
+    return (
+        "### Linked working trees" in sdd_text and "--git-common-dir" in sdd_text
+        and "Confirm that checkout holds `SPEC-HARNESS.md`" in sdd_text
+        and "record in the packet which checkout the instructions came from" in sdd_text
+        and "the gate stays PENDING" in sdd_text
+        and 'section "Linked working trees"' in adapter_text
+    )
+
+def hard_constraint_contract(agents_text):
+    """The first hard-constraint bullet names a build, a store submission and a publish next to the destructive actions."""
+    start = agents_text.find("## Hard constraints")
+    bullet = agents_text[start:].split("\n- ", 2)[1] if start >= 0 else ""
+    return all(x in bullet for x in ("a release build", "a store submission", "an over-the-air publish"))
+
+def codex_router_contract(sdd_text):
+    """Both provider columns name a smaller model for the tester, the router and the MICRO verifier after a semicolon."""
+    row = next(l for l in sdd_text.splitlines() if l.startswith("| fast |"))
+    cells = [c.strip() for c in row.strip("|").split("|")]
+    return all(";" in cell and "the router" in cell for cell in cells[2:4])
+
+sdd_adapter = (root / "templates/install/agents-skill-sdd.md").read_text()
+agents_template = (root / "templates/AGENTS.md").read_text()
+require(linked_tree_contract(d["sdd"], sdd_adapter), "shared route and Codex adapter describe the linked working tree route")
+require(not linked_tree_contract(d["sdd"].replace("### Linked working trees", "### Planted heading"), sdd_adapter), "RED control: shared route without the linked working tree section")
+require(not linked_tree_contract(d["sdd"], sdd_adapter.replace('section "Linked working trees"', "[planted omission]")), "RED control: Codex adapter without the pointer to the linked working tree section")
+require(hard_constraint_contract(agents_template), "template hard constraints name a release build, a store submission and a publish")
+require(not hard_constraint_contract(agents_template.replace("a store submission", "[planted omission]")), "RED control: hard constraints without the store submission")
+require(codex_router_contract(d["sdd"]), "tier table names a smaller tester and router model in the Codex column too")
+require(not codex_router_contract(d["sdd"].replace("`gpt-6.1-terra`; `gpt-6-luna` for the tester, the router and the MICRO verifier", "`gpt-6-luna`")), "RED control: Codex fast cell names one model only")
 command_texts = {p.name: p.read_text() for p in sorted((root / "commands").glob("*.md"))}
 public_texts = {str(p.relative_to(root)): p.read_text() for folder in ("agents", "templates", "skills", "docs") for p in sorted((root / folder).rglob("*.md"))}
 require(no_model_ids_outside_table(command_texts.values()), "no command names a model outside the tier table")
