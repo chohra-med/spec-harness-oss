@@ -144,6 +144,7 @@ from. Read them here to understand the method; act on the installed copies in th
 | `hooks/sdd-gate.sh`, `bin/sh-hook-register.py` | The edit guard hook that the installer stages, and the helper that merges (or removes) its entry in a target's `.claude/settings.local.json` | you change the guard or its registration |
 | `bin/sh-index.sh` | Writes the project inventory | inventory behaviour |
 | `bin/sh-gen-agents.sh` | The structural check of an initialised project | receipt or check behaviour |
+| `bin/sh_gate_verdict.py`, `bin/sh_run_receipts.py`, `bin/sh_candidate_identity.py`, `bin/sh_record_gate.py`, `bin/sh_stage_sources.py` | Reference tools for resumable gate receipts; `/sdd` does not call them ([RFC 0015](./docs/rfcs/0015-resumable-gate-receipts.md)) | you change how a paused ticket resumes |
 | `bin/sh-make-skills.sh` | **Generates** `skills/` | you change a skill's text |
 | `skills/` | Generated skill entry points. **Never edit by hand** | read only |
 | `templates/` | Files copied into a target: `AGENTS.md`, `CLAUDE.md`, `RULES.md`, `constitution.md`, `goal.template.md`, `workflows/`, `project-skills/` (methods), `memory-kinds/` (optional memory files), and `install/` (memory bank, `ai_rules/` including the review lens template, status file) | you change what a project receives |
