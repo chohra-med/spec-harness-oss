@@ -94,6 +94,7 @@ Every command with its exact options: [docs/COMMANDS.md](./docs/COMMANDS.md). In
 ## What next?
 
 - **New here?** [`learning_human.html`](./learning_human.html) is a ten-minute interactive explainer. The installer copies it into your project and `/sdd init` opens it for you.
+- **Not sure you need this?** Give the agent you already use [the one-line test](./examples/one-line-test/): one line of work in a small app, then a list of eight things it can forget. It runs without Spec Harness.
 - **Using an agent?** Point it here and say "read AGENTS.md in this repository and add Spec Harness to my project at `<path>`". [`AGENTS.md`](./AGENTS.md) covers install, workflow and where things live.
 - **Existing project with its own `CLAUDE.md`?** Follow [docs/GETTING-STARTED.md](./docs/GETTING-STARTED.md): ten steps from a clean branch to a first verified ticket, and how to undo it.
 - Ticket state you can resume: `spec-harness run-state --check <ticket>` ([docs/RUN-STATE.md](./docs/RUN-STATE.md)).
