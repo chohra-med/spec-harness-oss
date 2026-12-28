@@ -1,0 +1,21 @@
+{
+  "name": "spec-harness",
+  "version": "0.8.0",
+  "description": "Local AI software factory for coding agents: locks approved plans with SHA-256 and runs fresh tester, verifier, and reviewer gates before DONE.",
+  "author": {
+    "name": "Malik Chohra",
+    "url": "https://malikchohra.com/start"
+  },
+  "homepage": "https://github.com/chohra-med/spec-harness-oss",
+  "repository": "https://github.com/chohra-med/spec-harness-oss",
+  "license": "MIT",
+  "keywords": [
+    "spec-driven-development",
+    "software-factory",
+    "claude-code",
+    "verification",
+    "ai-agents",
+    "react-native",
+    "expo"
+  ]
+}
