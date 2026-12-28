@@ -8,6 +8,8 @@
 
 </div>
 
+**Want proof before you install?** Try [the one-line test](./examples/one-line-test/) (one task in a small app, eight things coding agents forget) or paste the [60-second read-only repo audit](#test-your-repo-in-60-seconds-read-only-audit-prompt) into your agent below.
+
 ## How do I start?
 
 It works with Claude Code (`/sdd`), Cursor and Codex (`$sdd`, when the project skill is discovered), in any stack, and it ships rule packs for Expo, React Native and OWASP MASVS. You need Bash, git and Python 3.11+. Node is needed only for `npx`. Run these from the root of your app project.
@@ -39,6 +41,28 @@ Created by [**Malik Chohra**](https://malikchohra.com/start?utm_source=github&ut
 Sponsored by [AI Mobile Launcher](https://aimobilelauncher.com?utm_source=github&utm_medium=readme&utm_campaign=sponsor) and [CasaInnov](https://casainnov.com?utm_source=github&utm_medium=readme&utm_campaign=sponsor)
 
 </div>
+
+## Test your repo in 60 seconds (read-only audit prompt)
+
+Before installing anything, see where a coding agent in your current repository can claim "done" with no independent check. Paste this prompt into Claude Code, Cursor or Codex at the root of your project. It reads `AGENTS.md`, `CLAUDE.md`, your test scripts and your CI config without writing a single file.
+
+```text
+Audit this repository's verification gaps for AI coding agents. Read files only: do not create, edit, move or delete any file, and do not run commands that modify state.
+
+Inspect:
+1. Agent instruction files (AGENTS.md, CLAUDE.md, .cursor/rules/, CONTRIBUTING.md): look for rules that tell an agent how to prove a change works before claiming "done", and note any gap where the builder grades its own output.
+2. Test scripts and package commands (package.json, Makefile, pyproject.toml, tests/): check what runs locally, whether tests can skip silently, and whether UI, integration or edge-case paths lack automated checks.
+3. CI workflows (.github/workflows/ or equivalent): check what runs on pull requests, what is missing from local checks, and where an agent can pass local lint or unit tests while breaking a real user flow.
+4. Git and review guardrails: check whether anything blocks edits before a plan is approved or catches unrequested scope drift.
+
+Print:
+- The top 3 places in this repository where an AI agent can plausibly say "done" while shipping a bug or incomplete change (cite the exact file paths).
+- One concrete, copy-paste verifier check tailored to this repository that a separate fresh agent could run after any ticket to return PASS or FAIL from evidence alone.
+
+Change nothing. Report only.
+```
+
+Want to see what your own agent misses on a real task? Run [the one-line test](./examples/one-line-test/) on a small expense app without installing Spec Harness.
 
 ## What does it do for me?
 
