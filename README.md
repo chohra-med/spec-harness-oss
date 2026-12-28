@@ -10,26 +10,50 @@
 
 ## How do I start?
 
-Works with Claude Code (`/sdd`), Cursor and Codex (`$sdd`, when the project skill is discovered) in any stack. You need Bash, git and Python 3.11+ (Node only for `npx`). Run these from your project root.
+Works with Claude Code (`/sdd`), Cursor, Antigravity and Codex (`$sdd`) in any stack. No npm needed.
+
+**Option A: Install as a native plugin (fastest, zero repo files copied)**
+
+```sh
+# Claude Code (2.1.275+)
+/plugin install spec-harness --marketplace chohra-med/spec-harness-oss
+
+# Codex CLI
+codex plugin marketplace add chohra-med/spec-harness-oss
+codex plugin add spec-harness@spec-harness
+
+# Antigravity CLI
+agy plugin install https://github.com/chohra-med/spec-harness-oss
+```
+
+**Option B: Stage into a project repository (1 command, no npm)**
+
+Needs Bash, git and Python 3.11+. On a clean branch (`git switch -c spec-harness-setup`), stage the harness (v0.8.0). It adds files, merges one edit guard hook entry into `.claude/settings.local.json`, and reports `PENDING`. It writes no project rules and never touches your app source:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/chohra-med/spec-harness-oss/main/install.sh | bash -s -- . integrate
+```
+
+Review with `git status`, commit on the branch, run `/sdd init` in Claude Code, then run `/sdd <ticket text>`.
+
+<details>
+<summary><strong>Prefer <code>npx</code> or a local clone?</strong></summary>
 
 > [!WARNING]
 > **Not on npm.** Install only from GitHub below. The `spec-harness` package on npm is unrelated.
 
-1. Start on a clean branch:
+```sh
+npx -y github:chohra-med/spec-harness-oss#v0.8.0 init . integrate
+```
 
-   ```sh
-   git switch -c spec-harness-setup
-   ```
+For older Claude Code versions (before 2.1.275), register the marketplace first:
 
-2. Stage the harness (v0.8.0). It adds files, merges one edit guard hook entry into `.claude/settings.local.json`, and reports `PENDING`. It writes no project rules and never touches your app source.
+```sh
+/plugin marketplace add chohra-med/spec-harness-oss
+/plugin install spec-harness@spec-harness
+```
 
-   ```sh
-   npx -y github:chohra-med/spec-harness-oss#v0.8.0 init . integrate
-   ```
-
-3. Review with `git status`, then commit on the branch.
-4. In Claude Code, run `/sdd init`. It reads your codebase and writes source-backed rules, skills and roles.
-5. Run one small ticket with `/sdd <ticket text>`.
+</details>
 
 **Using an agent?** Tell Claude Code, Cursor or Codex: `"read AGENTS.md in https://github.com/chohra-med/spec-harness-oss, add Spec Harness to my project at <path>, and initialise it"`.
 

@@ -1,0 +1,44 @@
+{
+  "name": "spec-harness",
+  "version": "0.8.0",
+  "description": "Local AI software factory for coding agents: locks approved plans with SHA-256 and runs fresh tester, verifier, and reviewer gates before DONE.",
+  "author": {
+    "name": "Malik Chohra",
+    "url": "https://malikchohra.com/start"
+  },
+  "homepage": "https://github.com/chohra-med/spec-harness-oss",
+  "repository": "https://github.com/chohra-med/spec-harness-oss",
+  "license": "MIT",
+  "keywords": [
+    "spec-driven-development",
+    "software-factory",
+    "codex",
+    "verification",
+    "ai-agents",
+    "react-native",
+    "expo"
+  ],
+  "skills": "./skills/",
+  "hooks": {},
+  "interface": {
+    "displayName": "Spec Harness",
+    "shortDescription": "Verified AI software factory for coding agents",
+    "longDescription": "Wrap spec-driven development with persistent project memory, source-backed rules, SHA-256 plan locking, and independent tester, verifier, and reviewer gates before anything is marked DONE.",
+    "developerName": "Malik Chohra",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Initialize Spec Harness in this repository.",
+      "Plan and verify this ticket with independent checks."
+    ],
+    "websiteURL": "https://github.com/chohra-med/spec-harness-oss",
+    "supportURL": "https://github.com/chohra-med/spec-harness-oss/issues",
+    "privacyPolicyURL": "https://github.com/chohra-med/spec-harness-oss#reference",
+    "termsOfServiceURL": "https://github.com/chohra-med/spec-harness-oss/blob/main/LICENSE",
+    "brandColor": "#CCF63A"
+  }
+}
